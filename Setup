@@ -1,0 +1,13 @@
+pip install flask
+python -c "import db; db.init()"
+
+export SMTP_HOST=email-smtp.eu-central-1.amazonaws.com SMTP_USER=... SMTP_PASS=...
+export SECRET_KEY=$(python -c "import secrets;print(secrets.token_hex(32))")
+export SITE_URL=https://apply.yourdomain.com FROM_ADDRESS=you@apply.yourdomain.com
+export STUDENT_NAME="..." STUDENT_EMAIL="..." STUDENT_PHONE="..." STUDENT_FOCUS="..."
+export CV_URL="..." POSTAL_ADDRESS="..." WEBHOOK_SECRET="..."
+
+python personalize.py     # build drafts from the DB
+python sender.py          # preview
+python app.py             # approve at localhost:5000
+python sender.py --send   # actually send, within warm-up cap
